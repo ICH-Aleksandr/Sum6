@@ -1,16 +1,26 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { districtsData } from "../../data.js";
+import { useEffect } from "react";
 
 const Place = () => {
   const { districtId, placeId } = useParams();
+
   // Ищем район
   const district = districtsData.find((d) => d.id === districtId);
+  // Ищем место в районе
+  const place = district.places.find((p) => p.id === placeId);
+
+  useEffect(() => {
+    if (place && district) {
+      document.title = `${place.name}`;
+    }
+  }, [place, district]);
+
   // Если район не найден - 404
   if (!district) {
     return <Navigate to="/404" replace />;
   }
-  // Ищем место в районе
-  const place = district.places.find((p) => p.id === placeId);
+
   // Если место не найдено - показываем сообщение
   if (!place) {
     return (

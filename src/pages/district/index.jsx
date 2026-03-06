@@ -1,8 +1,17 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { districtsData } from "../../data.js";
+import { useEffect } from "react";
+
 function District() {
   const { districtId } = useParams();
   const district = districtsData.find((district) => district.id === districtId);
+
+  useEffect(() => {
+    if (district) {
+      document.title = district.name;
+    }
+  }, [district]);
+
   return (
     <div className="district-page">
       <div className="district-header">

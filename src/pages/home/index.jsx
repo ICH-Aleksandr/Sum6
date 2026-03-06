@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import "./styles.css";
+import { useEffect } from "react";
 
 function Home() {
+  useEffect(() => {
+    document.title = "Главная";
+  }, []);
+
   return (
     <div className="home">
       <div className="hero">

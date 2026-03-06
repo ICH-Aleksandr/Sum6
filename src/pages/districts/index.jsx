@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { districtsData } from "../../data.js";
+import { useEffect } from "react";
 
 function Districts() {
+  useEffect(() => {
+    document.title = "Районы";
+  }, []);
+
   return (
     <div className="districts">
       <h1>Районы города</h1>
